@@ -1,0 +1,39 @@
+[Unit]
+Description=GetKhojo Search Engine (FastAPI)
+After=network.target postgresql.service redis.service
+Wants=postgresql.service redis.service
+
+[Service]
+Type=exec
+User=aegis
+Group=aegis
+WorkingDirectory=/home/aegis/backend
+EnvironmentFile=/home/aegis/backend/.env
+ExecStart=/home/aegis/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 \
+    --port 47821 \
+    --workers 4 \
+    --log-level info \
+    --access-log \
+    --proxy-headers \
+    --forwarded-allow-ips=127.0.0.1
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=getkhojo
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/home/aegis/backend /tmp
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target
