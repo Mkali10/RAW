@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4154f5" />
+    <meta name="description" content="GetKhojo — Fast, modern search engine" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://getkhojo.com" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GetKhojo</title>
+    <!-- Prevent bfcache issues on auth-guarded pages -->
+    <script>
+      if (performance && performance.navigation && performance.navigation.type === 2) {
+        // page-show after back/forward — do NOT hard-reload, let React handle it
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
